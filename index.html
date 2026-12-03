@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>20-Marks Exam Paper with Bilingual Dropdown Answers</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(135deg, #fff1f2 0%, #eef2ff 50%, #ecfeff 100%);
+      color: #0f172a;
+      padding: 26px 16px;
+      line-height: 1.6;
+    }
+
+    .paper {
+      max-width: 960px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 16px 38px rgba(15, 23, 42, 0.12);
+      border: 3px solid #4f46e5;
+    }
+
+    .header {
+      background: linear-gradient(120deg, #4338ca, #9333ea, #e11d48);
+      color: #ffffff;
+      padding: 26px 30px;
+      text-align: center;
+    }
+
+    .header .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.22);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .header h1 {
+      font-size: 1.8rem;
+      margin-bottom: 6px;
+    }
+
+    .header p {
+      font-size: 0.98rem;
+      opacity: 0.96;
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      background: #fef9c3;
+      border-bottom: 2px solid #eab308;
+      padding: 14px 26px;
+      font-weight: 600;
+      color: #713f12;
+    }
+
+    .meta-strip span {
+      background: #ffffff;
+      padding: 6px 14px;
+      border-radius: 8px;
+      border: 1px solid #facc15;
+    }
+
+    .notice {
+      margin: 18px 26px 6px;
+      background: #fff7ed;
+      border-left: 5px solid #f97316;
+      padding: 12px 16px;
+      border-radius: 0 10px 10px 0;
+      color: #7c2d12;
+      font-size: 0.92rem;
+    }
+
+    .section {
+      margin: 22px 26px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid #e2e8f0;
+      background: #ffffff;
+    }
+
+    .sec-1 { background: linear-gradient(90deg, #0d9488, #14b8a6); color: #ffffff; }
+    .sec-2 { background: linear-gradient(90deg, #d97706, #f59e0b); color: #ffffff; }
+    .sec-3 { background: linear-gradient(90deg, #2563eb, #3b82f6); color: #ffffff; }
+    .sec-4 { background: linear-gradient(90deg, #db2777, #ec4899); color: #ffffff; }
+
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px 20px;
+      font-weight: 700;
+      font-size: 1.08rem;
+    }
+
+    .sec-pill {
+      background: rgba(255, 255, 255, 0.25);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+    }
+
+    .sec-body {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .q-block {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+    }
+
+    .q-block:nth-child(even) {
+      background: #fdf4ff;
+    }
+
+    .q-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .q-text {
+      color: #1e293b;
+      font-size: 0.98rem;
+    }
+
+    .ch-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: #e0e7ff;
+      color: #3730a3;
+      margin-right: 6px;
+    }
+
+    .half-mark {
+      flex-shrink: 0;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #1e1b4b;
+      color: #fef08a;
+    }
+
+    details.dd {
+      margin-top: 8px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    details.dd summary {
+      cursor: pointer;
+      padding: 7px 12px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: #0f766e;
+      background: #f0fdfa;
+      user-select: none;
+    }
+
+    details.dd[open] summary {
+      border-bottom: 1px solid #ccfbf1;
+    }
+
+    .ans-box {
+      padding: 10px 14px;
+      font-size: 0.94rem;
+      color: #0f172a;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .ans-en {
+      color: #1e3a8a;
+    }
+
+    .ans-te {
+      color: #831843;
+      background: #fdf2f8;
+      padding: 7px 10px;
+      border-radius: 6px;
+      border-left: 3px solid #db2777;
+    }
+
+    table.match-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 4px;
+      font-size: 0.95rem;
+    }
+
+    table.match-table th {
+      background: #fce7f3;
+      color: #831843;
+      padding: 10px 12px;
+      text-align: left;
+      border: 1px solid #f9a8d4;
+    }
+
+    table.match-table td {
+      padding: 9px 12px;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+    }
+
+    table.match-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 16px;
+      background: linear-gradient(90deg, #e0e7ff, #fae8ff, #fef3c7);
+      color: #1e1b4b;
+      font-weight: 700;
+      border-top: 2px solid #c7d2fe;
+    }
+  </style>
+</head>
+<body>
+  <div class="paper">
+    <div class="header">
+      <div class="badge">TS SCERT • CLASS IX SOCIAL STUDIES</div>
+      <h1>Sectioned Mixed Exam Paper (Ch. 7, 17 &amp; 18)</h1>
+      <p>10 Mixed Questions per Section • 0.5 Mark Each • English &amp; Telugu Dropdown Answers</p>
+    </div>
+
+    <div class="meta-strip">
+      <span><strong>Total Marks:</strong> 20 (4 × 5 Marks)</span>
+      <span><strong>Per Question:</strong> 0.5 Mark</span>
+      <span><strong>Total Questions:</strong> 40</span>
+    </div>
+
+    <div class="notice">
+      <strong>Note:</strong> Out of Chapters 7, 17, and 18, only <strong>Chapter 7 (Industries in India)</strong> appears in the provided textbook pages; Chapters 17 and 18 are listed in the contents without their chapter text included. Click <em>Show Answer / సమాధానం చూడండి</em> under any item to view the English answer and Telugu translation.
+    </div>
+
+    <!-- SECTION I: TRUE OR FALSE -->
+    <div class="section">
+      <div class="sec-head sec-1">
+        <span>Section I: True or False</span>
+        <span class="sec-pill">5 Marks (10 × 0.5 Mark)</span>
+      </div>
+      <div class="sec-body">
+        <div class="q-block">
+          <div class="q-row"><div class="q-text"><span class="ch-badge">Ch. 7</span><strong>1.</strong> Under British colonial rule, India's traditional craft industries were encouraged to expand freely without competition from British mill-made goods.</div><span class="half-mark">0.5 Mark</span></div>
+          <details class="dd">
+            <summary>Show Answer / సమాధానం చూడండి</summary>
+            <div class="ans-box">
+              <div class="ans-en"><strong>English:</strong> False. Colonial policies discouraged modern Indian industry and flooded the market with British mill-made goods, harming traditional craft industries.</div>
+              <div class="ans-te"><strong>తెలుగు:</strong> తప్పు. బ్రిటిష్ వలస విధానాలు భారతదేశంలో ఆధునిక పరిశ్రమల అభివృద్ధిని ప్రోత్సహించలేదు; బ్రిటిష్ మిల్లు వస్త్రాల పోటీతో సంప్రదాయ చేతివృత్తుల పరిశ్రమలు దెబ్బతిన్నాయి.</div>
+            </div>
+          </details>
+        </div>
+
+        <div class="q-block">
+          <div class="q-row"><div class="q-text"><span class="ch-badge">Ch. 17</span><strong>2.</strong> Universal adult franchise grants voting rights to adult citizens without discrimination.</div><span class="half-mark">0.5 Mark</span></div>
+          <details class="dd">
+            <summary>Show Answer / సమాధానం చూడండి</summary>
+            <div class="ans-box">
+              <div class="ans-en"><strong>English:</strong> True. Universal adult franchise gives eligible adult citizens the right to vote equally.</div>
+              <div class="ans-te"><strong>తెలుగు:</strong> నిజం. సార్వత్రిక వయోజన ఓటు హక్కు అర్హులైన వయోజన పౌరులందరికీ ఎటువంటి వివక్ష లేకుండా ఓటు వేసే హక్కును ఇస్తుంది.</div>
+            </div>
+          </details>
+        </div>
+
+        <div class="q-block">
+          <div class="q-row"><div class="q-text"><span class="ch-badge">Ch. 7</span><strong>3.</strong> Iron ore, coking coal, and limestone are used in the iron and steel industry in roughly a 4:2:1 ratio.</div><span class="half-mark">0.5 Mark</span></div>
+          <details class="dd">
+            <summary>Show Answer / సమాధానం చూడండి</summary>
+            <div class="ans-box">
+              <div class="ans-en"><strong>English:</strong> True. Iron ore, coking coal, and limestone are required in approximately a 4:2:1 ratio.</div>
+              <div class="ans-te"><strong>తెలుగు:</strong> నిజం. ఇనుము మరియు ఉక్కు పరిశ్రమలో ఇనుప ఖనిజం, కోకింగ్ బొగ్గు, సున్నపురాయి సుమారు 4:2:1 నిష్పత్తిలో అవసరం అవుతాయి.</div>
+            </div>
+          </details>
+        </div>
+
+        <div class="q-block">
+          <div class="q-row"><div class="q-text"><span class="ch-badge">Ch. 18</span><strong>4.</strong> Democracy is a static system that never changes or develops once elections are held.</div><span class="half-mark">0.5 Mark</span></div>
+          <details class="dd">
+            <summary>Show Answer / సమాధానం చూడండి</summary>
+            <div class="ans-box">
+              <div class="ans-en"><strong>English:</strong> False. Democracy is an evolving idea and practice that continually grows through citizen participation and rights.</div>
+              <div class="ans-te"><strong>తెలుగు:</strong> తప్పు. ప్రజాస్వామ్యం స్థిరమైనది కాదు; పౌరుల భాగస్వామ్యం, హక్కుల విస్తరణ ద్వారా ఇది నిరంతరం అభివృద్ధి చెందే భావన.</div>
+            </div>
+          </details>
+        </div>
+
+        <div class="q-block">
+          <div class="q-row"><div class="q-text"><span class="ch-badge">Ch. 7</span><strong>5.</strong> The textile industry is the only industry in India that is self-reliant and complete across its value chain from raw material to garments.</div><span class="half-mark">0.5 Mark</span></div>
+          <details class="dd">
+            <summary>Show Answer / సమాధానం చూడండి</summary>
+            <div class="ans-box">
+              <div class="ans-en"><strong>English:</strong> True. It spans from raw fibre and spinning/weaving to finished garments.</div>
+              <div class="ans-te"><strong>తెలుగు:</strong> నిజం. ముడి పదార్థం నుండి నూలు, వస్త్ర తయారీ, దుస్తుల వరకు పూర్తి విలువ గొలుసులో స్వయం సమృద్ధి కలిగిన ఏకైక పరిశ్రమ వస్త్ర పరిశ్రమ.</div>
+            </div>
+          </details>
+        </div>
+
+        <div class="q-block">
+          <div class="q-row"><div class="q-text"><span class="ch-badge">Ch. 17</span><strong>6.</strong> People's movements and struggles have played no role in expanding democratic rights historically.</div><span class="half-mark">0.5 Mark</span></div>
+          <details class="dd">
+            <summary>Show Answer / సమాధానం చూడండి</summary>
+            <div class="ans-box">
+              <div class="ans-en"><strong>English:</strong> False. Popular struggles and movements have been central to winning and expanding voting rights and freedoms.</div>
+              <div class="ans-te"><strong>తెలుగు:</strong> తప్పు. ఓటు హక్కులు మరియు స్వేచ్ఛలను సాధించడంలోనూ, విస్తరించడంలోనూ ప్రజా ఉద్యమాలు మరియు పోరాటాలు కీలక పాత్ర పోషించాయి.</div>
+            </div>
+          </details>
+        </div>
+
+        <div class="q-block">
+          <div class="q-row"><div class="q-text"><span class="ch-badge">Ch. 7</span><strong>7.</strong> Bauxite is the primary raw material used in aluminium smelting.</div><span class="half-mark">0.5 Mark</span></div>
+          <details class="dd">
+            <summary>Show Answer / సమాధానం చూడండి</summary>
+            <div class="ans-box">
+              <div class="ans-en"><strong>English:</strong> True. Bauxite is the bulky raw material used in aluminium smelters.</div>
+              <div class="ans-te"><strong>తెలుగు:</strong> నిజం. అల్యూమినియం కరిగించే (స్మెల్టింగ్) పరిశ్రమకు బాక్సైట్ ప్రధాన ముడి పదార్థం.</div>
+            </div>
+          </details>
+        </div>
+
+        <div class="q-block">
+          <div class="q-row"><div class="q-text"><span class="ch-badge">Ch. 18</span><strong>8.</strong> Citizen participation and accountability are essential features of a healthy democracy.</div><span class="half-mark">0.5 Mark</span></div>
+          <details class="dd">
+            <summary>Show Answer / సమాధానం చూడండి</summary>
+            <div class="ans-box">
+              <div class="ans-en"><strong>English:</strong> True. Active citizens and accountable institutions keep democracy meaningful.</div>
+              <div class="ans-te"><strong>తెలుగు:</strong> నిజం. పౌరుల క్రియాశీల భాగస్వామ్యం మరియు జవాబుదారీతనం ప్రజాస్వామ్యానికి అత్యవసరమైన లక్షణాలు.</div>
+            </div>
+          </details>
+        </div>
+
+        <div class="q-block">
+          <div class="q-row"><div class="q-text"><span class="ch-badge">Ch. 7</span><strong>9.</strong> After the 1990s industrial policy changes, government controls and licensing were made stricter for new entrepreneurs.</div><span class="half-mark">0.5 Mark</span></div>
+          <details class="dd">
+            <summary>Show Answer / సమాధానం చూడండి</summary>
+            <div class="ans-box">
+              <div class="ans-en"><strong>English:</strong> False. The 1990s industrial policy relaxed many restrictions and simplified rules to encourage private investment and new entrepreneurs.</div>
+              <div class="ans-te"><strong>తెలుగు:</strong> తప్పు. 1990ల పారిశ్రామిక విధాన మార్పులు అనేక నియంత్రణలను సడలించి, కొత్త పారిశ్రామికవేత్తలను ప్రోత్సహించడానికి నియమాలను సరళతరం చేశాయి.</div>
+            </div>
+          </details>
+        </div>
+
+        <div class="q-block">
+          <div class="q-row"><div class="q-text"><span class="ch-badge">Ch. 7</span><strong>10.</strong> India is the world's largest producer of raw jute and jute goods.</div><span class="half-mark">0.5 Mark</span></div>
+          <details class="dd">
+            <summary>Show Answer / సమాధానం చూడండి</summary>
+            <div class="ans-box">
+              <div class="ans-en"><strong>English:</strong> True. India is the largest producer of raw jute and jute goods and ranks second as an exporter after Bangladesh.</div>
+              <div class="ans-te"><strong>తెలుగు:</strong> నిజం. ముడి జనపనార మరియు జనపనార ఉత్పత్తుల ఉత్పత్తిలో భారతదేశం ప్రపంచంలోనే అగ్రస్థానంలో ఉంది; ఎగుమతిలో బంగ్లాదేశ్ తర్వాత రెండవ స్థానంలో ఉంది.</div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION II: MATCH THE FOLLOWING -->
+    <div class="section">
+      <div class="sec-head sec-2">
+        <span>Section II: Match the Following</span>
+        <span class="sec-pill">5 Marks (10 × 0.5 Mark)</span>
+      </div>
+      <div class="sec-body">
+        <table class="match-table">
+          <thead>
+            <tr>
+              <th style="width: 7%;">No.</th>
+              <th style="width: 41%;">Column A (Mixed Ch. 7, 17 &amp; 18)</th>
+              <th style="width: 40%;">Column B (Matches)</th>
+              <th style="width: 12%;">Marks</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>1</strong></td><td>First successful cotton textile mill (1854)</td><td><strong>A.</strong> 1990s policy shift relaxing industrial controls</td><td><strong>0.5</strong></td></tr>
+            <tr><td><strong>2</strong></td><td>First jute mill at Rishra (1859)</td><td><strong>B.</strong> Voting right for all eligible adult citizens</td><td><strong>0.5</strong></td></tr>
+            <tr><td><strong>3</strong></td><td>First cement plant in India (1904)</td><td><strong>C.</strong> Mumbai</td><td><strong>0.5</strong></td></tr>
+            <tr><td><strong>4</strong></td><td>Liberalisation</td><td><strong>D.</strong> Near Kolkata</td><td><strong>0.5</strong></td></tr>
+            <tr><td><strong>5</strong></td><td>Electronic capital of India</td><td><strong>E.</strong> Chennai</td><td><strong>0.5</strong></td></tr>
+            <tr><td><strong>6</strong></td><td>Hugli basin</td><td><strong>F.</strong> Bengaluru</td><td><strong>0.5</strong></td></tr>
+            <tr><td><strong>7</strong></td><td>Universal adult franchise</td><td><strong>G.</strong> Concentration of jute mills in West Bengal</td><td><strong>0.5</strong></td></tr>
+            <tr><td><strong>8</strong></td><td>Representative democracy</td><td><strong>H.</strong> Ongoing growth of equality, rights, and participation</td><td><strong>0.5</strong></td></tr>
+            <tr><td><strong>9</strong></td><td>Democracy as an evolving idea</td><td><strong>I.</strong> Citizens elect representatives to govern on their behalf</td><td><strong>0.5</strong></td></tr>
+            <tr><td><strong>10</strong></td><td>Democratic accountability</td><td><strong>J.</strong> Rulers remain answerable to the people and constitution</td><td><strong>0.5</strong></td></tr>
+          </tbody>
+        </table>
+
+        <details class="dd">
+          <summary>Show All 10 Matches (0.5 Mark Each) / అన్ని జతల సమాధానాలు చూడండి</summary>
+          <div class="ans-box">
+            <div class="ans-en"><strong>English Key:</strong> 1 → C (Mumbai) | 2 → D (Near Kolkata) | 3 → E (Chennai) | 4 → A (1990s policy shift relaxing industrial controls) | 5 → F (Bengaluru) | 6 → G (Concentration of jute mills in West Bengal) | 7 → B (Voting right for all eligible adult citizens) | 8 → I (Citizens elect representatives to govern on their behalf) | 9 → H (Ongoing growth of equality, rights, and participation) | 10 → J (Rulers remain answerable to the people and constitution)</div>
+            <div class="ans-te"><strong>తెలుగు సమాధానాలు:</strong> 1 → C (ముంబై) | 2 → D (కోల్‌కతా సమీపంలో) | 3 → E (చెన్నై) | 4 → A (1990ల పారిశ్రామిక నియంత్రణల సడలింపు విధానం) | 5 → F (బెంగళూరు) | 6 → G (పశ్చిమ బెంగాల్‌లో జనపనార మిల్లుల కేంద్రీకరణ) | 7 → B (అర్హులైన వయోజన పౌరులందరికీ ఓటు హక్కు) | 8 → I (పౌరులు ఎన్నుకున్న ప్రతినిధుల ద్వారా పాలన) | 9 → H (సమానత్వం, హక్కులు, భాగస్వామ్యాల నిరంతర వృద్ధి) | 10 → J (పాలకులు ప్రజలకు, రాజ్యాంగానికి జవాబుదారీగా ఉండటం)</div>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <!-- SECTION III: KEY TERMS -->
+    <div class="section">
+      <div class="sec-head sec-3">
+        <span>Section III: Key Terms</span>
+        <span class="sec-pill">5 Marks (10 × 0.5 Mark)</span>
+      </div>
+      <div class="sec-body">
+        <div class="q-block">
+          <div class="q-row"><div class="q-text"><span class="ch-badge">Ch. 7</span><strong>1.</strong> <strong>Basic goods industries</strong></div><span class="half-mark">0.5 Mark</span></div>
+          <details class="dd">
+            <summary>Show Answer / సమాధానం చూడండి</summary>
+            <div class="ans-box">
+              <div class="ans-en"><strong>English:</strong> Industries that produce essential goods—such as machines, electricity, minerals/ores, and steel—that support many other industries.</div>
+              <div class="ans-te"><strong>తెలుగు:</strong> యంత్రాలు, విద్యుత్, ఖనిజాలు, ఉక్కు వంటి కీలక వస్తువులను ఉత్పత్తి చేస్తూ ఇతర పరిశ్రమలకు ఆధారంగా నిలిచే పరిశ్రమలను ప్రాథమిక వస్తు పరిశ్రమలు అంటారు.</div>
+            </div>
+          </details>
+        </div>
+
+        <div class="q-block">
+          <div class="q-row"><div class="q-text"><span class="ch-badge">Ch. 7</span><strong>2.</strong> <strong>Consumer goods</strong></div><span class="half-mark">0.5 Mark</span></div>
+          <details class="dd">
+            <summary>Show Answer / సమాధానం చూడండి</summary>
+            <div class="ans-box">
+              <div class="ans-en"><strong>English:</strong> Final goods produced for direct use by consumers, such as cloth, edible oils, or toothpaste.</div>
+              <div class="ans-te"><strong>తెలుగు:</strong> వినియోగదారులు నేరుగా ఉపయోగించే తుది వస్తువులను వినియోగ వస్తువులు అంటారు (ఉదా: వస్త్రాలు, వంటనూనెలు).</div>
+            </div>
+          </details>
+        </div>
+
+        <div class="q-block">
+          <div class="q-row"><div class="q-text"><span class="ch-badge">Ch. 7</span><strong>3.</strong> <strong>Infrastructure facilities</strong></div><span class="half-mark">0.5 Mark</span></div>
+          <details class="dd">
+            <summary>Show Answer / సమాధానం చూడండి</summary>
+            <div class="ans-box">
+              <div class="ans-en"><strong>English:</strong> Foundational support systems like roads, railways, ports, power supply, and water that enable industrial and economic activity.</div>
+              <div class="ans-te"><strong>తెలుగు:</strong> రహదారులు, రైల్వేలు, ఓడరేవులు, విద్యుత్, నీటి సరఫరా వంటి పారిశ్రామిక మరియు ఆర్థిక అభివృద్ధికి తోడ్పడే మౌలిక సదుపాయాలు.</div>
+            </div>
+          </details>
+        </div>
+
+        <div class="q-block">
+          <div class="q-row"><div class="q-text"><span class="ch-badge">Ch. 7</span><strong>4.</strong> <strong>Liberalisation</strong></div><span class="half-mark">0.5 Mark</span></div>
+          <details class="dd">
+            <summary>Show Answer / సమాధానం చూడండి</summary>
+            <div class="ans-box">
+              <div class="ans-en"><strong>English:</strong> Relaxing strict government controls, licensing rules, and trade restrictions (especially since the 1990s) to encourage enterprise and competition.</div>
+              <div class="ans-te"><strong>తెలుగు:</strong> వ్యాపార, పారిశ్రామిక అభివృద్ధిని ప్రోత్సహించడానికి (ముఖ్యంగా 1990ల నుండి) కఠినమైన ప్రభుత్వ నియంత్రణలు, లైసెన్స్ నిబంధనలను సడలించడాన్ని సరళీకరణ అంటారు.</div>
+            </div>
+          </details>
+        </div>
+
+        <div class="q-block">
+          <div class="q-row"><div class="q-text"><span class="ch-badge">Ch. 7</span><strong>5.</strong> <strong>Per capita consumption</strong></div><span class="half-mark">0.5 Mark</span></div>
+          <details class="dd">
+            <summary>Show Answer / సమాధానం చూడండి</summary>
+            <div class="ans-box">
+              <div class="ans-en"><strong>English:</strong> The average amount of a good used per person over a given period (for example, annual per capita steel consumption in India).</div>
+              <div class="ans-te"><strong>తెలుగు:</strong> నిర్దిష్ట కాలంలో ఒక్కొక్క వ్యక్తి సగటున ఉపయోగించే వస్తు పరిమాణాన్ని తలసరి వినియోగం అంటారు (ఉదా: భారతదేశంలో వార్షిక తలసరి ఉక్కు వినియోగం).</div>
+            </div>
+          </details>
+        </div>
+
+        <div class="q-block">
+          <div class="q-row"><div class="q-text"><span class="ch-badge">Ch. 7</span><strong>6.</strong> <strong>Self-sufficiency</strong></div><span class="half-mark">0.5 Mark</span></div>
+          <details class="dd">
+            <summary>Show Answer / సమాధానం చూడండి</summary>
+            <div class="ans-box">
+              <div class="ans-en"><strong>English:</strong> Being able to meet a country's own industrial and economic needs domestically without heavy reliance on foreign imports.</div>
+              <div class="ans-te"><strong>తెలుగు:</strong> విదేశీ దిగుమతులపై అధికంగా ఆధారపడకుండా దేశ అవసరాలను స్వయంగా తీర్చుకునే సామర్థ్యాన్ని స్వయం సమృద్ధి అంటారు.</div>
+            </div>
+          </details>
+        </div>
+
+        <div class="q-block">
+          <div class="q-row"><div class="q-text"><span class="ch-badge">Ch. 17</span><strong>7.</strong> <strong>Expansion of democracy</strong></div><span class="half-mark">0.5 Mark</span></div>
+          <details class="dd">
+            <summary>Show Answer / సమాధానం చూడండి</summary>
+            <div class="ans-box">
+              <div class="ans-en"><strong>English:</strong> The gradual extension of democratic rights, voting power, and representation to more groups and regions over time.</div>
+              <div class="ans-te"><strong>తెలుగు:</strong> కాలక్రమేణా మరింత మంది వర్గాలు, ప్రాంతాలకు ప్రజాస్వామ్య హక్కులు, ఓటు హక్కు, ప్రాతినిధ్యాన్ని విస్తరించడాన్ని ప్రజాస్వామ్య విస్తరణ అంటారు.</div>
+            </div>
+          </details>
+        </div>
+
+        <div class="q-block">
+          <div class="q-row"><div class="q-text"><span class="ch-badge">Ch. 17</span><strong>8.</strong> <strong>Universal adult franchise</strong></div><span class="half-mark">0.5 Mark</span></div>
+          <details class="dd">
+            <summary>Show Answer / సమాధానం చూడండి</summary>
+            <div class="ans-box">
+              <div class="ans-en"><strong>English:</strong> The right of all adult citizens above a prescribed age to vote in elections regardless of caste, gender, wealth, or status.</div>
+              <div class="ans-te"><strong>తెలుగు:</strong> కులం, లింగం, సంపద లేదా హోదాతో సంబంధం లేకుండా నిర్ణీత వయస్సు దాటిన వయోజన పౌరులందరికీ ఎన్నికలలో ఓటు వేసే హక్కు.</div>
+            </div>
+          </details>
+        </div>
+
+        <div class="q-block">
+          <div class="q-row"><div class="q-text"><span class="ch-badge">Ch. 18</span><strong>9.</strong> <strong>Political equality</strong></div><span class="half-mark">0.5 Mark</span></div>
+          <details class="dd">
+            <summary>Show Answer / సమాధానం చూడండి</summary>
+            <div class="ans-box">
+              <div class="ans-en"><strong>English:</strong> Equal political status, voting weight, and opportunity to participate in public life and governance for every citizen.</div>
+              <div class="ans-te"><strong>తెలుగు:</strong> ప్రతి పౌరునికి సమాన ఓటు విలువ, రాజకీయ హోదా మరియు ప్రజా వ్యవహారాలు, పాలనలో పాల్గొనే సమాన అవకాశం ఉండటమే రాజకీయ సమానత్వం.</div>
+            </div>
+          </details>
+        </div>
+
+        <div class="q-block">
+          <div class="q-row"><div class="q-text"><span class="ch-badge">Ch. 18</span><strong>10.</strong> <strong>Democratic participation</strong></div><span class="half-mark">0.5 Mark</span></div>
+          <details class="dd">
+            <summary>Show Answer / సమాధానం చూడండి</summary>
+            <div class="ans-box">
+              <div class="ans-en"><strong>English:</strong> Citizens taking active part in elections, public debates, community decisions, and holding leaders accountable.</div>
+              <div class="ans-te"><strong>తెలుగు:</strong> ఎన్నికలు, ప్రజా చర్చలు, సామాజిక నిర్ణయాలలో పౌరులు చురుకుగా పాల్గొని నాయకులను జవాబుదారీగా ఉంచడమే ప్రజాస్వామ్య భాగస్వామ్యం.</div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION IV: QUESTION AND ANSWERS -->
+    <div class="section">
+      <div class="sec-head sec-4">
+        <span>Section IV: Question and Answers</span>
+        <span class="sec-pill">5 Marks (10 × 0.5 Mark)</span>
+      </div>
+      <div class="sec-body">
+        <div class="q-block">
+          <div class="q-row"><div class="q-text"><span class="ch-badge">Ch. 7</span><strong>1.</strong> Why did the Indian government take up the responsibility of setting up basic goods industries after Independence?</div><span class="half-mark">0.5 Mark</span></div>
+          <details class="dd">
+            <summary>Show Answer / సమాధానం చూడండి</summary>
+            <div class="ans-box">
+              <div class="ans-en"><strong>English:</strong> Basic goods industries required huge capital and long gestation periods that private players were hesitant to take on alone, yet they were essential for broader industrial growth.</div>
+              <div class="ans-te"><strong>తెలుగు:</strong> ప్రాథమిక వస్తు పరిశ్రమలకు భారీ పెట్టుబడి, ఎక్కువ సమయం అవసరం కావడంతో ప్రైవేట్ సంస్థలు ముందుకు రాలేదు; ఇతర పరిశ్రమల అభివృద్ధికి ఇవి తప్పనిసరి కాబట్టి ప్రభుత్వం బాధ్యత తీసుకుంది.</div>
+            </div>
+          </details>
+        </div>
+
+        <div class="q-block">
+          <div class="q-row"><div class="q-text"><span class="ch-badge">Ch. 7</span><strong>2.</strong> Name any two factors that influence the location of an industry.</div><span class="half-mark">0.5 Mark</span></div>
+          <details class="dd">
+            <summary>Show Answer / సమాధానం చూడండి</summary>
+            <div class="ans-box">
+              <div class="ans-en"><strong>English:</strong> Availability of raw materials and power/electricity (along with labour, capital, transport, and market).</div>
+              <div class="ans-te"><strong>తెలుగు:</strong> ముడి పదార్థాల లభ్యత మరియు విద్యుత్/శక్తి వనరులు (వీటితో పాటు శ్రమ, పెట్టుబడి, రవాణా, మార్కెట్).</div>
+            </div>
+          </details>
+        </div>
+
+        <div class="q-block">
+          <div class="q-row"><div class="q-text"><span class="ch-badge">Ch. 7</span><strong>3.</strong> Why are most jute mills in India located along the Hugli river in West Bengal?</div><span class="half-mark">0.5 Mark</span></div>
+          <details class="dd">
+            <summary>Show Answer / సమాధానం చూడండి</summary>
+            <div class="ans-box">
+              <div class="ans-en"><strong>English:</strong> Proximity to jute-producing areas, cheap water and rail/road transport, abundant water for processing, cheap labour, and Kolkata's banking and port facilities.</div>
+              <div class="ans-te"><strong>తెలుగు:</strong> జనపనార పండించే ప్రాంతాలకు చేరువగా ఉండటం, చౌకైన నీటి/రైలు/రోడ్డు రవాణా, ప్రాసెసింగ్‌కు పుష్కలమైన నీరు, చౌక శ్రామికులు, కోల్‌కతా బ్యాంకింగ్ మరియు ఓడరేవు సదుపాయాలు.</div>
+            </div>
+          </details>
+        </div>
+
+        <div class="q-block">
+          <div class="q-row"><div class="q-text"><span class="ch-badge">Ch. 7</span><strong>4.</strong> Why has the sugar industry recently shown a tendency to shift toward southern and western states such as Maharashtra?</div><span class="half-mark">0.5 Mark</span></div>
+          <details class="dd">
+            <summary>Show Answer / సమాధానం చూడండి</summary>
+            <div class="ans-box">
+              <div class="ans-en"><strong>English:</strong> Sugarcane grown there has higher sucrose content, a cooler climate supports a longer crushing season, and cooperative societies are more successful.</div>
+              <div class="ans-te"><strong>తెలుగు:</strong> అక్కడ పండే చెరకులో సుక్రోజ్ శాతం ఎక్కువగా ఉండటం, చల్లని వాతావరణం వల్ల క్రషింగ్ కాలం ఎక్కువగా ఉండటం, సహకార సంఘాలు విజయవంతంగా నడవడం.</div>
+            </div>
+          </details>
+        </div>
+
+        <div class="q-block">
+          <div class="q-row"><div class="q-text"><span class="ch-badge">Ch. 7</span><strong>5.</strong> How did automation in large industries affect employment growth after the new industrial policies?</div><span class="half-mark">0.5 Mark</span></div>
+          <details class="dd">
+            <summary>Show Answer / సమాధానం చూడండి</summary>
+            <div class="ans-box">
+              <div class="ans-en"><strong>English:</strong> Increased automation replaced many workers with machines, resulting in very little additional job growth in large factories.</div>
+              <div class="ans-te"><strong>తెలుగు:</strong> ఆటోమేషన్ పెరగడం వల్ల పెద్ద కర్మాగారాలలో కార్మికుల స్థానంలో యంత్రాలు వచ్చి, ఆశించినంత అదనపు ఉద్యోగాలు పెరగలేదు.</div>
+            </div>
+          </details>
+        </div>
+
+        <div class="q-block">
+          <div class="q-row"><div class="q-text"><span class="ch-badge">Ch. 7</span><strong>6.</strong> Mention any two ways industrial activities cause environmental pollution.</div><span class="half-mark">0.5 Mark</span></div>
+          <details class="dd">
+            <summary>Show Answer / సమాధానం చూడండి</summary>
+            <div class="ans-box">
+              <div class="ans-en"><strong>English:</strong> Releasing smoke/gases into the air and discharging chemical liquid and solid waste into water bodies and land.</div>
+              <div class="ans-te"><strong>తెలుగు:</strong> పొగ, వాయువుల ద్వారా గాలిని కలుషితం చేయడం మరియు రసాయన ద్రవ, ఘన వ్యర్థాలను నీరు, భూమిలోకి వదలడం.</div>
+            </div>
+          </details>
+        </div>
+
+        <div class="q-block">
+          <div class="q-row"><div class="q-text"><span class="ch-badge">Ch. 17</span><strong>7.</strong> How does extending voting rights to more citizens strengthen the expansion of democracy?</div><span class="half-mark">0.5 Mark</span></div>
+          <details class="dd">
+            <summary>Show Answer / సమాధానం చూడండి</summary>
+            <div class="ans-box">
+              <div class="ans-en"><strong>English:</strong> It ensures more people have a voice in choosing their government and makes representation more inclusive.</div>
+              <div class="ans-te"><strong>తెలుగు:</strong> ప్రభుత్వాన్ని ఎన్నుకునే విషయంలో మరింత మందికి అవకాశం కల్పించి, ప్రాతినిధ్యాన్ని మరింత విస్తృతపరుస్తుంది.</div>
+            </div>
+          </details>
+        </div>
+
+        <div class="q-block">
+          <div class="q-row"><div class="q-text"><span class="ch-badge">Ch. 17</span><strong>8.</strong> Why do people's movements matter in the history of democracy?</div><span class="half-mark">0.5 Mark</span></div>
+          <details class="dd">
+            <summary>Show Answer / సమాధానం చూడండి</summary>
+            <div class="ans-box">
+              <div class="ans-en"><strong>English:</strong> They challenge exclusion and injustice and push governments to grant broader rights and freedoms.</div>
+              <div class="ans-te"><strong>తెలుగు:</strong> అసమానతలు, అన్యాయాలను ప్రశ్నించి, విస్తృత హక్కులు మరియు స్వేచ్ఛలను సాధించేలా ప్రభుత్వాలపై ఒత్తిడి తెస్తాయి.</div>
+            </div>
+          </details>
+        </div>
+
+        <div class="q-block">
+          <div class="q-row"><div class="q-text"><span class="ch-badge">Ch. 18</span><strong>9.</strong> Why is democracy described as an evolving idea rather than a finished product?</div><span class="half-mark">0.5 Mark</span></div>
+          <details class="dd">
+            <summary>Show Answer / సమాధానం చూడండి</summary>
+            <div class="ans-box">
+              <div class="ans-en"><strong>English:</strong> Societies constantly face new challenges and expectations for greater equality, dignity, and participation.</div>
+              <div class="ans-te"><strong>తెలుగు:</strong> సమానత్వం, గౌరవం, భాగస్వామ్యం కోసం ప్రజల ఆశలు, సమస్యలు నిరంతరం మారుతూ ఉంటాయి కాబట్టి ప్రజాస్వామ్యం నిత్యం వికసించే భావన.</div>
+            </div>
+          </details>
+        </div>
+
+        <div class="q-block">
+          <div class="q-row"><div class="q-text"><span class="ch-badge">Ch. 18</span><strong>10.</strong> How can citizens make a democracy more meaningful in everyday public life?</div><span class="half-mark">0.5 Mark</span></div>
+          <details class="dd">
+            <summary>Show Answer / సమాధానం చూడండి</summary>
+            <div class="ans-box">
+              <div class="ans-en"><strong>English:</strong> By staying informed, participating responsibly, respecting others' rights, and demanding accountability.</div>
+              <div class="ans-te"><strong>తెలుగు:</strong> సమాచారం తెలుసుకోవడం, బాధ్యతాయుతంగా పాల్గొనడం, ఇతరుల హక్కులను గౌరవించడం, జవాబుదారీతనం కోరడం ద్వారా ప్రజాస్వామ్యాన్ని మరింత అర్థవంతం చేయవచ్చు.</div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      4 Sections × 10 Questions × 0.5 Mark = 20 Marks Total • With Bilingual Dropdown Answers
+    </div>
+  </div>
+</body>
+</html>
