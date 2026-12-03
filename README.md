@@ -1,0 +1,1 @@
+# Chapters-7-17-18-question-and-answers-for-exam-class-9-JACOB-GAPP-SCHOOL-PALADUGU
